@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - [ชื่อ-นามสกุล]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #eef2f5 0%, #e0e7ef 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 18px 35px rgba(43, 88, 118, 0.14);
+        }
+
+  
+        .left-card {
+            text-align: center;
+        }
+        .student-id {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #2b5876;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        .student-id:hover {
+            transform: scale(1.06);
+            background-color: #d6e4ff;
+        }
+        .profile-img-wrapper {
+            width: 164px;
+            height: 164px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #f0f4f8;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            background-color: #dbe3eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
+        }
+        .profile-img-wrapper:hover {
+            transform: scale(1.08) rotate(2deg);
+            border-color: #2b5876;
+        }
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .about-box {
+            background: linear-gradient(145deg, #f8fafc, #eef4f9);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2b5876;
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: left;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .about-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(43, 88, 118, 0.1);
+        }
+        .about-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2b5876;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .about-text {
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.65;
+        }
+
+  
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .header-card h1 {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .header-card .subtitle {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+        .section-title {
+            font-size: 1.15rem;
+            color: #2b5876;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+  
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background-color: #f0f4f8;
+            color: #334155;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: default;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .skill-tag:hover {
+            transform: translateY(-5px) scale(1.06);
+            background-color: #2b5876;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(43, 88, 118, 0.25);
+        }
+
+   
+        .timeline-item {
+            position: relative;
+            padding: 10px 14px 10px 22px;
+            margin-bottom: 10px;
+            border-left: 2px solid #cbd5e1;
+            border-radius: 0 10px 10px 0;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-left-color 0.25s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(6px);
+            background-color: #f8fafc;
+            border-left-color: #2b5876;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 16px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #2b5876;
+            transition: transform 0.25s ease;
+        }
+        .timeline-item:hover::before {
+            transform: scale(1.3);
+        }
+        .timeline-item h3 {
+            font-size: 1rem;
+            color: #1f2937;
+        }
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- กล่องด้านซ้าย: รหัสนักศึกษา -> รูป -> About Me  -->
+        <aside class="card left-card">
+            <div class="student-id">รหัสนักศึกษา: [69040249105]</div>
+            
+            <div class="profile-img-wrapper">
+                <!-- นำรูปมาวางในโฟลเดอร์เดียวกับไฟล์นี้ แล้วแก้ชื่อไฟล์ profile.jpg <img src="profile.jpg" -->
+                <img src="คนหล่อ.png" alt="รูปโปรไฟล์">
+            </div>
+
+            <div class="about-box">
+                <!-- แก้ข้อมูลส่วนตัว -->
+                <div class="about-badge">✨ About Me / เกี่ยวกับฉัน</div>
+                <p class="about-text">
+                    สวัสดีครับ ชื่อ หมีพูห์ เป็นนักศึกษาที่ชอบเรียนรู้เทคโนโลยีใหม่ๆ 
+                    สนุกกับการเขียนโค้ด แก้ปัญหา และลงมือทำสิ่งต่างๆ เพื่อพัฒนาตัวเองอยู่เสมอ
+                </p>
+            </div>
+        </aside>
+
+
+        <main class="right-column">
+            <section class="card header-card">
+                <!-- ใส่ชื่อและข้อมูลส่วนตัว -->
+                <h1>ชื่อ - นามสกุล ภูวนัย ขันช่วย</h1>
+                <p class="subtitle">นักศึกษาสาขาวิทยาการคอมพิวเตอร์ | [ชั้นปี]</p>
+            </section>
+                <!-- ใส่หรือเปลี่ยนทักษะ -->
+            <section class="card">
+                <h2 class="section-title">SKILLS / ทักษะความสามารถ</h2>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML / CSS</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">เล่นเกมทั้งวัน</span>
+                    <span class="skill-tag">นอนกิน</span>
+                    <span class="skill-tag">[ทักษะอื่นๆ]</span>
+                </div>
+            </section>
+
+             <!-- ชื่อชื่อมหาวิทยาลัย / คณะ / สาขาวิชา / ชั้นปี -->
+            <section class="card">
+                <h2 class="section-title">EDUCATION / การศึกษา</h2>
+                <div class="timeline-item">
+                    <h3>มรภ. วิทยาการคอมพิวเตอร์</h3>
+                    <p>กำลังศึกษาชั้นปีที่ 1</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>เอ็น-เทค บริหารธุรกิจปากคาด</h3>
+                    <p>แผนการเรียน คอมพิวเตอร์ธุรกิจ</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
